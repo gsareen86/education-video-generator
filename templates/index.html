@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Video Generator - Make Math Fun!</title>
+    <meta name="description" content="Transform language-based math problems into engaging animated explanation videos for children">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🎬</span>
+                <h1>Math Video Generator</h1>
+            </div>
+            <p class="tagline">Transform math problems into fun, animated explanations!</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section glass-card" id="input-section">
+                <h2>📝 Enter Your Math Problem</h2>
+                
+                <div class="input-tabs">
+                    <button class="tab-btn active" data-tab="text">Type Question</button>
+                    <button class="tab-btn" data-tab="image">Upload Image</button>
+                </div>
+
+                <!-- Text Input -->
+                <div class="tab-content active" id="text-tab">
+                    <textarea 
+                        id="question-text" 
+                        placeholder="Type your math problem here...&#10;&#10;Example: Tiya had 350 rupees. She gave 100 rupees to her brother Rudra to buy chocolates. The rest she divided equally among her 5 friends. A single chocolate costs 10 rupees. How many chocolates could each friend buy?"
+                        rows="6"
+                    ></textarea>
+                </div>
+
+                <!-- Image Upload -->
+                <div class="tab-content" id="image-tab">
+                    <div class="upload-zone" id="upload-zone">
+                        <div class="upload-icon">📷</div>
+                        <p>Drag & drop an image of the math problem</p>
+                        <p class="upload-hint">or click to browse</p>
+                        <input type="file" id="image-input" accept="image/*" hidden>
+                    </div>
+                    <div class="image-preview" id="image-preview" style="display: none;">
+                        <img id="preview-img" alt="Preview">
+                        <button class="remove-image" id="remove-image">×</button>
+                    </div>
+                </div>
+
+                <button class="generate-btn" id="generate-btn">
+                    <span class="btn-icon">✨</span>
+                    <span class="btn-text">Generate Video</span>
+                </button>
+            </section>
+
+            <!-- Progress Section -->
+            <section class="progress-section glass-card" id="progress-section" style="display: none;">
+                <h2>🎬 Generating Your Video</h2>
+                
+                <div class="progress-steps">
+                    <div class="step" data-step="parse_question">
+                        <div class="step-icon">📖</div>
+                        <div class="step-info">
+                            <span class="step-name">Understanding Question</span>
+                            <span class="step-status">Waiting...</span>
+                        </div>
+                    </div>
+                    <div class="step" data-step="plan_story">
+                        <div class="step-icon">📋</div>
+                        <div class="step-info">
+                            <span class="step-name">Planning Story</span>
+                            <span class="step-status">Waiting...</span>
+                        </div>
+                    </div>
+                    <div class="step" data-step="write_script">
+                        <div class="step-icon">✍️</div>
+                        <div class="step-info">
+                            <span class="step-name">Writing Script</span>
+                            <span class="step-status">Waiting...</span>
+                        </div>
+                    </div>
+                    <div class="step" data-step="generate_anchors">
+                        <div class="step-icon">🎨</div>
+                        <div class="step-info">
+                            <span class="step-name">Creating Characters</span>
+                            <span class="step-status">Waiting...</span>
+                        </div>
+                    </div>
+                    <div class="step" data-step="generate_videos">
+                        <div class="step-icon">🎥</div>
+                        <div class="step-info">
+                            <span class="step-name">Generating Videos</span>
+                            <span class="step-status">Waiting...</span>
+                        </div>
+                    </div>
+                    <div class="step" data-step="complete">
+                        <div class="step-icon">🎉</div>
+                        <div class="step-info">
+                            <span class="step-name">Finishing Up</span>
+                            <span class="step-status">Waiting...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="progress-log" id="progress-log">
+                    <div class="log-entry">🚀 Starting video generation...</div>
+                </div>
+
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+            </section>
+
+            <!-- Result Section -->
+            <section class="result-section glass-card" id="result-section" style="display: none;">
+                <h2>🎉 Your Video is Ready!</h2>
+                
+                <div class="video-container">
+                    <video id="result-video" controls>
+                        <source src="" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+
+                <div class="result-actions">
+                    <a href="#" class="download-btn" id="download-btn">
+                        <span>⬇️</span> Download Video
+                    </a>
+                    <button class="new-video-btn" id="new-video-btn">
+                        <span>➕</span> Create Another Video
+                    </button>
+                </div>
+            </section>
+
+            <!-- Error Section -->
+            <section class="error-section glass-card" id="error-section" style="display: none;">
+                <h2>😔 Oops! Something went wrong</h2>
+                <p class="error-message" id="error-message"></p>
+                <button class="retry-btn" id="retry-btn">Try Again</button>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with ❤️ for curious young minds</p>
+        </footer>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
